@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Librry - Premium Library Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass">
+            <div class="logo">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <span>Librry</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" data-tab="dashboard">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li data-tab="books">
+                        <i class="fa-solid fa-book"></i>
+                        <span>Books</span>
+                    </li>
+                    <li data-tab="borrowed">
+                        <i class="fa-solid fa-hand-holding-hand"></i>
+                        <span>Borrowed</span>
+                    </li>
+                </ul>
+            </nav>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Admin+User&background=random" alt="User">
+                <div class="user-info">
+                    <h4>Admin</h4>
+                    <p>Librarian</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar glass">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Search books, authors, ISBN...">
+                </div>
+                <div class="actions">
+                    <button id="addBookBtn" class="btn-primary">
+                        <i class="fa-solid fa-plus"></i> Add Book
+                    </button>
+                    <button class="btn-icon">
+                        <i class="fa-solid fa-bell"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active-view">
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <div class="icon-box blue">
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Books</h3>
+                            <p id="totalBooksCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="icon-box green">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Available</h3>
+                            <p id="availableBooksCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="icon-box orange">
+                            <i class="fa-solid fa-hand-holding"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Borrowed</h3>
+                            <p id="borrowedBooksCount">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity glass">
+                    <h2>Recent Activity</h2>
+                    <ul id="activityLog">
+                        <!-- Activity items will be injected here -->
+                        <li class="empty-state">No recent activity</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Books View -->
+            <section id="books" class="view">
+                <div class="section-header">
+                    <h2>Book Collection</h2>
+                    <div class="filters">
+                        <select id="categoryFilter" class="glass-input">
+                            <option value="all">All Categories</option>
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="books-grid" id="booksGrid">
+                    <!-- Book cards will be injected here -->
+                </div>
+            </section>
+
+             <!-- Borrowed View -->
+             <section id="borrowed" class="view">
+                <div class="section-header">
+                    <h2>Borrowed Books</h2>
+                </div>
+                <div class="table-container glass">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Book Title</th>
+                                <th>Borrower</th>
+                                <th>Date Borrowed</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="borrowedTableBody">
+                            <!-- Rows injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Book Modal -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalTitle">Add New Book</h2>
+            <form id="bookForm">
+                <input type="hidden" id="bookId">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="title" required class="glass-input">
+                </div>
+                <div class="form-group">
+                    <label>Author</label>
+                    <input type="text" id="author" required class="glass-input">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ISBN</label>
+                        <input type="text" id="isbn" required class="glass-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category" class="glass-input">
+                            <option value="Fiction">Fiction</option>
+                            <option value="Non-Fiction">Non-Fiction</option>
+                            <option value="Science">Science</option>
+                            <option value="History">History</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Cover URL (Optional)</label>
+                    <input type="url" id="coverUrl" class="glass-input" placeholder="https://example.com/image.jpg">
+                </div>
+                <button type="submit" class="btn-primary">Save Book</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
